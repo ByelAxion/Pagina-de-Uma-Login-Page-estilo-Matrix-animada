@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="logo da pagina.png" />
+    <title>Login Page Deluxe</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #000;
+        color: #fff;
+        overflow: hidden;
+      }
+
+      /* Canvas Matrix */
+      #matrix {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+      }
+
+      .container {
+        background: rgba(20, 20, 20, 0.85);
+        backdrop-filter: blur(5px);
+        padding: 30px;
+        width: 350px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        margin: auto;
+        margin-top: 8vh;
+        animation: fadeIn 1s ease;
+        border: 1px solid #d4af37;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #d4af37;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: none;
+        border-radius: 6px;
+        background: #111;
+        color: #fff;
+        border: 1px solid #333;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 6px;
+        background: #d4af37;
+        color: #000;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #b9931f;
+      }
+
+      .link {
+        margin-top: 10px;
+        text-align: center;
+        cursor: pointer;
+        font-size: 14px;
+        color: #d4af37;
+      }
+
+      .link:hover {
+        color: #fff;
+      }
+
+      .page {
+        display: none;
+      }
+
+      /* Modal Termos */
+      .modal-bg {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal {
+        background: #111;
+        width: 80%;
+        max-width: 500px;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #d4af37;
+      }
+
+      .close-modal {
+        margin-top: 15px;
+        background: #d4af37;
+        color: #000;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="matrix"></canvas>
+
+    <!-- LOGIN -->
+    <div id="loginPage" class="container page" style="display: block">
+      <h2>Login</h2>
+      <input type="email" placeholder="Seu email" />
+      <input type="password" placeholder="Senha" />
+      <button>Entrar</button>
+
+      <div class="link" onclick="openPage('forgotPage')">Esqueceu a senha?</div>
+      <div class="link" onclick="openPage('registerPage')">Criar conta</div>
+      <div class="link" onclick="openTerms()">Termos de Uso</div>
+    </div>
+
+    <!-- ESQUECEU SENHA -->
+    <div id="forgotPage" class="container page">
+      <h2>Recuperar Senha</h2>
+      <input type="email" placeholder="Digite seu email" />
+      <button>Enviar Link</button>
+
+      <div class="link" onclick="openPage('loginPage')">Voltar ao login</div>
+    </div>
+
+    <!-- REGISTRAR -->
+    <div id="registerPage" class="container page">
+      <h2>Criar Conta</h2>
+      <input type="text" placeholder="Seu nome" />
+      <input type="email" placeholder="Seu email" />
+      <input type="password" placeholder="Crie uma senha" />
+      <button>Registrar</button>
+
+      <div class="link" onclick="openPage('loginPage')">
+        Já tem conta? Entrar
+      </div>
+    </div>
+
+    <!-- Modal Termos -->
+    <div id="modalTerms" class="modal-bg">
+      <div class="modal">
+        <h3 style="color: #d4af37">Termos de Uso</h3>
+        <p>
+          Estes são termos fictícios. Aqui ficam regras, políticas e informações
+          importantes que o usuário precisa aceitar.
+        </p>
+        <button class="close-modal" onclick="closeTerms()">Fechar</button>
+      </div>
+    </div>
+
+    <script>
+      function openPage(pageID) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => (p.style.display = "none"));
+        document.getElementById(pageID).style.display = "block";
+      }
+
+      function openTerms() {
+        document.getElementById("modalTerms").style.display = "flex";
+      }
+
+      function closeTerms() {
+        document.getElementById("modalTerms").style.display = "none";
+      }
+
+      /* MATRIX DOURADO */
+      const canvas = document.getElementById("matrix");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const letters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      const fontSize = 16;
+      const columns = canvas.width / fontSize;
+      const drops = [];
+
+      for (let i = 0; i < columns; i++) drops[i] = 1;
+
+      function drawMatrix() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#d4af37";
+        ctx.font = fontSize + "px monospace";
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = letters[Math.floor(Math.random() * letters.length)];
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.95)
+            drops[i] = 0;
+
+          drops[i]++;
+        }
+      }
+
+      setInterval(drawMatrix, 40);
+    </script>
+  </body>
+</html>
